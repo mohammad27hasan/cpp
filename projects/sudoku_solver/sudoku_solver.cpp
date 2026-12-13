@@ -18,7 +18,7 @@ void print_grid(int (&grid)[9][9])
     }
 }
 
-void fill_grid(int (&grid)[9][9])
+void set_puzzle(int (&grid)[9][9])
 {
     char choice = 'n';
     int num {};
@@ -47,17 +47,6 @@ void fill_grid(int (&grid)[9][9])
         if (!(choice=='y' || choice=='n'))
             throw std::runtime_error("Choice must be 'y' or 'n'");
     }
-    // int j {};
-    // int num {};
-    // for (int i = 0; i < 9; ++i)
-    //     for (j = 0; j < 9; ++j) {
-    //         std::cout << "Cell[" << i+1 << "][" << j+1 << "]: ";
-    //         std::cin >> num;
-    //         if (num<0 || num>9)
-    //             throw std::runtime_error("Numbers must be in range (0-9)");
-    //         grid[i][j] = num;
-    //         print_grid(grid);
-    //     }
 }
 
 bool is_safe(int (&grid)[9][9], int row, int col, int num)
@@ -79,7 +68,7 @@ bool is_safe(int (&grid)[9][9], int row, int col, int num)
     return true;
 }
 
-bool solve_sudoku(int (&grid)[9][9])
+bool solve_puzzle(int (&grid)[9][9])
 {
     int row {};
     int col {};
@@ -99,7 +88,7 @@ bool solve_sudoku(int (&grid)[9][9])
     for (int num = 1; num < 10; ++num)
         if (is_safe(grid, row, col, num)) {
             grid[row][col] = num;
-            if (solve_sudoku(grid))
+            if (solve_puzzle(grid))
                 return true;
             grid[row][col] = 0;
         }
@@ -113,8 +102,8 @@ int main()
     print_grid(grid);
     std::cout << "Enter numbers 1 through 9\nEnter 0 for empty cell\n";
     try {
-        fill_grid(grid);
-        if (solve_sudoku(grid)) {
+        set_puzzle(grid);
+        if (solve_puzzle(grid)) {
             std::cin.ignore();
             std::cout << "Press enter to see the answer: ";
             std::cin.get();
